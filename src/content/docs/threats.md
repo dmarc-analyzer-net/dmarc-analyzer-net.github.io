@@ -15,9 +15,11 @@ be tied to the domain in its `From:` header.
 
 That definition catches spoofers — and it equally catches:
 
-- **Forwarders and mailing lists.** Forwarding breaks SPF by design, and a list
-  that rewrites the subject or body breaks DKIM too. A university relay
-  forwarding a newsletter looks identical to an attacker here.
+- **Forwarders and mailing lists.** Forwarding can fail SPF when the relay's IP
+  is not authorized for the unchanged envelope domain. Rewriting the envelope
+  can instead produce an unaligned SPF pass. List edits can invalidate DKIM
+  signatures; DMARC still passes if a verifying aligned signature survives.
+  A legitimate relay with no passing aligned mechanism can appear here too.
 - **Forgotten senders.** The invoicing tool nobody set DKIM up for, the
   building's scan-to-email printer, the CRM someone connected in 2023.
 - **Genuinely malicious sources** trying the domain on for size.
