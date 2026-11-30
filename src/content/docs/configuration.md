@@ -369,6 +369,26 @@ Local passwords and OIDC are interchangeable front doors by default — both min
 the same application session, and **authorisation is always evaluated in-app**,
 never delegated to the identity provider.
 
+## DNS lookups (`Dns`)
+
+Every DNS lookup the app makes goes to the host's resolver by default, which
+keeps your clients' domain names away from any resolver you did not choose.
+
+| Key | Default | What it does |
+|---|---|---|
+| `Dns__Enabled` | `true` | Resolve each domain's published DMARC record so the domain list can show live policy. |
+| `Dns__RefreshIntervalHours` | `6` | Gap between refreshes. |
+| `Dns__Servers__0` | *(empty)* | Resolver to send every lookup to instead of the host's, as an IP address with an optional port: `1.1.1.1`, `10.0.0.53:5353`, `[2606:4700:4700::1111]:53`. Add `Dns__Servers__1` and so on for redundancy; lookups rotate across the list. An entry that is not an IP address stops the process at startup. |
+
+Set `Dns__Servers` when the host's resolver does not see public DNS. The usual
+case is split-horizon DNS: the host resolves through an internal server, such as
+an Active Directory domain controller, holding its own copy of a zone with the
+same name as the public one. That server answers that a record published only in
+public DNS does not exist, so [record inspection](/docs/domain-detail/#record-inspection)
+reports it as missing while receivers on the internet see it fine. Pointing the
+app at a public resolver shows what receivers see. When the worker runs as its
+own container, set it there too.
+
 ## MTA-STS (`MtaSts`)
 
 A background pass checks every domain's [MTA-STS](/glossary/mta-sts/) record and
