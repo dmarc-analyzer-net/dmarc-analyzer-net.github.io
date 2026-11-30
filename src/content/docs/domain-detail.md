@@ -36,6 +36,15 @@ the [limit of 10](/guides/spf-record-syntax/) — and flags record-level issues,
 such as a published `sp=` weaker than `p=`. The timestamp shows when DNS was
 last checked; the background pass refreshes roughly every six hours.
 
+Live lookups are cached for five minutes. Staff can click **Recheck now** to
+query DNS again straight away — asking the domain's own nameservers first — after
+publishing or changing a record. A recheck also updates the policy shown on the
+domain list.
+
+A record that shows as **Missing** here but is visible from anywhere else usually
+means the server running DMARC Analyzer resolves through an internal DNS server
+with its own copy of the zone. See [`Dns__Servers`](/docs/configuration/#dns-lookups-dns).
+
 ## Path to enforcement
 
 The recommendation panel reads the window's data and answers one question:
