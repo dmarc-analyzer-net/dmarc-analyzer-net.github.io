@@ -152,6 +152,32 @@ shows persistent failures, it's worth
 [opening an issue](https://github.com/dmarc-analyzer-net/DmarcAnalyzerApp/issues)
 with the attachment name.
 
+## Messages scanned, but fewer reports than messages
+
+A **successful** sync run where `messagesScanned` is higher than
+`attachmentsProcessed`, with `parseFailures` at zero, means some messages held
+nothing the app recognised as a report. Non-report mail in the same mailbox does
+this legitimately. A failed run can show the same counts without having read the
+message at all; its `error` says why, and that is the place to start.
+
+**Before 0.16.1 it also happened to real reports** whose file was not marked as an
+attachment: some reporters send the `.xml.gz` as an inline part, with no
+`Content-Disposition` header, or as the whole body of the message. A mail client
+shows those as attachments, but the sync skipped them without counting a failure.
+0.16.1 or newer reads them.
+
+From 0.16.1, every skipped message is logged at Information as *"held no report and
+was skipped"*, with its message id, subject and a list of its parts (content type,
+disposition, file name). If a message there is a real report, please
+[open an issue](https://github.com/dmarc-analyzer-net/DmarcAnalyzerApp/issues)
+with that line. Issues are public, so replace the subject, message id and any
+domain in the file name first; the content types and dispositions are what
+matter.
+
+The sync does not go back for messages it already skipped. To import one, push the
+report file to the [report ingest endpoint](/docs/using-the-api/#pushing-reports-in-instead-of-polling-a-mailbox), or replay the
+report-mail archive if you had it enabled.
+
 ## The dashboard looks empty but reports imported
 
 Analytics windows anchor to your **newest report**, not today. If you imported only
