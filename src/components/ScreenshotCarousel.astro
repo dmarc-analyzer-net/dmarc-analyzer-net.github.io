@@ -143,10 +143,12 @@ const { slides, width, height, label } = Astro.props;
     );
 
     // Swipes and keyboard scrolling move the track without a click; follow them.
+    // Gate on the ratio, not isIntersecting: slides sit flush, so the neighbour of
+    // a resting slide is edge-adjacent, which counts as intersecting at ratio 0.
     const seen = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          if (e.isIntersecting) show(slides.indexOf(e.target as HTMLElement));
+          if (e.intersectionRatio >= 0.6) show(slides.indexOf(e.target as HTMLElement));
         }
       },
       { root: track, threshold: 0.6 },
