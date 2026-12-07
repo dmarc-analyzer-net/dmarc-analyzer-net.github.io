@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import LogoMark from '../components/LogoMark.astro';
-import BrowserFrame from '../components/BrowserFrame.astro';
+import ScreenshotCarousel from '../components/ScreenshotCarousel.astro';
 import Terminal from '../components/Terminal.astro';
 import JsonLd from '../components/JsonLd.astro';
 import Faq, { type FaqItem } from '../components/Faq.astro';
@@ -130,98 +130,40 @@ const FAQS: FaqItem[] = [
         </div>
       </section>
 
-      <!-- DASHBOARD MOCKUP -->
+      <!-- PRODUCT SCREENSHOTS -->
       <section style="max-width:1160px; margin:0 auto; padding:24px 32px 40px;">
-        <BrowserFrame url="Example workspace / overview">
-          <div class="mock-shell" style="display:flex;">
-            <aside style="width:214px; flex-shrink:0; border-right:1px solid var(--border-default); background:var(--surface-page); padding:16px 12px; display:flex; flex-direction:column; gap:2px;">
-              <div style="font-size:11px; font-weight:500; color:var(--text-faint); padding:4px 10px 6px;">Agency workspace</div>
-              <div style="display:flex; align-items:center; gap:9px; padding:8px 10px; border-radius:var(--radius-xs); background:var(--teal-100); font-size:var(--text-sm); font-weight:600; color:var(--brand-hover);"><Icon name="layout-dashboard" style="font-size:var(--text-md);" /> Overview</div>
-              <div style="display:flex; align-items:center; gap:9px; padding:8px 10px; border-radius:var(--radius-xs); font-size:var(--text-sm); color:var(--gray-700);"><Icon name="globe" style="font-size:var(--text-md);" /> Domains <span style="margin-left:auto; font-size:11px; color:var(--text-faint);">42</span></div>
-              <div style="display:flex; align-items:center; gap:9px; padding:8px 10px; border-radius:var(--radius-xs); font-size:var(--text-sm); color:var(--gray-700);"><Icon name="mail" style="font-size:var(--text-md);" /> Reports</div>
-              <div style="display:flex; align-items:center; gap:9px; padding:8px 10px; border-radius:var(--radius-xs); font-size:var(--text-sm); color:var(--gray-700);"><Icon name="triangle-alert" style="font-size:var(--text-md);" /> Threats <span style="margin-left:auto; font-size:11px; font-weight:600; color:var(--status-danger-fg);">7</span></div>
-              <div style="display:flex; align-items:center; gap:9px; padding:8px 10px; border-radius:var(--radius-xs); font-size:var(--text-sm); color:var(--gray-700);"><Icon name="users" style="font-size:var(--text-md);" /> Clients</div>
-              <div style="margin-top:auto; display:flex; align-items:center; gap:9px; padding:8px 10px; border-radius:var(--radius-xs); font-size:var(--text-sm); color:var(--gray-700);"><Icon name="settings" style="font-size:var(--text-md);" /> Settings</div>
-            </aside>
-            <div style="flex:1; min-width:0; padding:22px 24px;">
-              <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:20px;">
-                <div>
-                  <div style="font-family:'Space Grotesk',sans-serif; font-size:var(--text-lg); font-weight:600; letter-spacing:-0.01em;">All domains</div>
-                  <div style="font-size:var(--text-sm); color:var(--text-faint); margin-top:2px;">42 monitored · synced 4 minutes ago · 3 need attention</div>
-                </div>
-                <div style="display:flex; gap:8px;">
-                  <span style="display:inline-flex; align-items:center; height:30px; padding:0 12px; border:1px solid var(--border-strong); border-radius:var(--radius-xs); font-size:12.5px; color:var(--gray-700); background:var(--surface-card);">Last 30 days</span>
-                  <span style="display:inline-flex; align-items:center; gap:6px; height:30px; padding:0 12px; border-radius:var(--radius-xs); font-size:12.5px; font-weight:600; color:var(--teal-50); background:var(--brand);"><Icon name="plus" style="font-size:var(--text-sm);" /> Add domain</span>
-                </div>
-              </div>
-              <div class="grid-4" style="display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:18px;">
-                <div style="border:1px solid var(--border-default); border-radius:var(--radius-md); padding:14px 15px; background:var(--surface-card);">
-                  <div style="font-size:var(--text-xs); color:var(--text-faint); margin-bottom:8px;">Domains monitored</div>
-                  <div style="font-family:'Space Grotesk',sans-serif; font-size:26px; font-weight:700; letter-spacing:-0.02em; font-variant-numeric:tabular-nums;">42</div>
-                </div>
-                <div style="border:1px solid var(--border-default); border-radius:var(--radius-md); padding:14px 15px; background:var(--surface-card);">
-                  <div style="font-size:var(--text-xs); color:var(--text-faint); margin-bottom:8px;">DMARC compliance</div>
-                  <div style="display:flex; align-items:baseline; gap:7px;"><span style="font-family:'Space Grotesk',sans-serif; font-size:26px; font-weight:700; letter-spacing:-0.02em; font-variant-numeric:tabular-nums; color:var(--brand);">96.2%</span><span style="font-size:11px; font-weight:600; color:var(--brand); background:var(--teal-100); border-radius:5px; padding:2px 5px;">+2.4pp</span></div>
-                </div>
-                <div style="border:1px solid var(--border-default); border-radius:var(--radius-md); padding:14px 15px; background:var(--surface-card);">
-                  <div style="font-size:var(--text-xs); color:var(--text-faint); margin-bottom:8px;">Messages analyzed</div>
-                  <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:8px;">
-                    <span style="font-family:'Space Grotesk',sans-serif; font-size:26px; font-weight:700; letter-spacing:-0.02em; font-variant-numeric:tabular-nums;">1.24M</span>
-                    <span style="display:inline-flex; align-items:flex-end; gap:2px; height:26px;">
-                      <span style="width:5px; height:10px; border-radius:2px; background:var(--teal-200);"></span>
-                      <span style="width:5px; height:14px; border-radius:2px; background:var(--mint-300);"></span>
-                      <span style="width:5px; height:11px; border-radius:2px; background:var(--teal-200);"></span>
-                      <span style="width:5px; height:18px; border-radius:2px; background:var(--mint-400);"></span>
-                      <span style="width:5px; height:15px; border-radius:2px; background:var(--mint-300);"></span>
-                      <span style="width:5px; height:22px; border-radius:2px; background:var(--teal-500);"></span>
-                      <span style="width:5px; height:26px; border-radius:2px; background:var(--teal-600);"></span>
-                    </span>
-                  </div>
-                </div>
-                <div style="border:1px solid var(--border-default); border-radius:var(--radius-md); padding:14px 15px; background:var(--surface-card);">
-                  <div style="font-size:var(--text-xs); color:var(--text-faint); margin-bottom:8px;">DMARC failures</div>
-                  <div style="display:flex; align-items:baseline; gap:7px;"><span style="font-family:'Space Grotesk',sans-serif; font-size:26px; font-weight:700; letter-spacing:-0.02em; font-variant-numeric:tabular-nums;">3,481</span><span style="font-size:11px; font-weight:600; color:var(--status-danger-fg); background:var(--tint-red-bg); border-radius:5px; padding:2px 5px;">7 sources</span></div>
-                </div>
-              </div>
-              {/* Reserved example domains only, even in a mockup. These rows
-                  used to carry invented agency-sounding names, one of which
-                  turned out to be a registered, resolving domain — so the
-                  homepage was publishing a made-up DMARC posture for somebody
-                  else's domain. yourdomain.com plus the RFC 2606 example.* set
-                  can never collide with a real one. An Astro comment, not an
-                  HTML one, so the dead name does not ship in the markup. */}
-              <div style="border:1px solid var(--border-default); border-radius:var(--radius-md); overflow:hidden;">
-                <div style="display:grid; grid-template-columns:1.6fr 1fr 1.3fr 0.8fr; gap:12px; padding:10px 16px; background:var(--surface-page); border-bottom:1px solid var(--border-default); font-size:11px; font-weight:500; color:var(--text-faint);">
-                  <span>Domain</span><span>Policy</span><span>Compliance</span><span style="text-align:right;">Status</span>
-                </div>
-                <div class="row-hover" style="display:grid; grid-template-columns:1.6fr 1fr 1.3fr 0.8fr; gap:12px; align-items:center; padding:12px 16px; border-bottom:1px solid var(--border-default);">
-                  <div style="display:flex; align-items:center; gap:9px;"><span style="width:8px; height:8px; border-radius:var(--radius-pill); background:var(--teal-600);"></span><span class="mono" style="font-size:var(--text-sm);">yourdomain.com</span></div>
-                  <span class="mono" style="font-size:var(--text-xs); color:var(--brand); background:var(--teal-100); justify-self:start; padding:2px 7px; border-radius:5px;">p=reject</span>
-                  <div style="display:flex; align-items:center; gap:9px;"><div style="flex:1; height:6px; border-radius:var(--radius-pill); background:var(--surface-sunken); overflow:hidden;"><div style="width:99%; height:100%; background:var(--teal-600);"></div></div><span style="font-size:var(--text-xs); color:var(--text-faint); font-variant-numeric:tabular-nums; width:36px; text-align:right;">99%</span></div>
-                  <span style="justify-self:end; font-size:11px; font-weight:600; color:var(--brand); background:var(--teal-100); padding:3px 9px; border-radius:var(--radius-pill);">Enforced</span>
-                </div>
-                <div class="row-hover" style="display:grid; grid-template-columns:1.6fr 1fr 1.3fr 0.8fr; gap:12px; align-items:center; padding:12px 16px; border-bottom:1px solid var(--border-default);">
-                  <div style="display:flex; align-items:center; gap:9px;"><span style="width:8px; height:8px; border-radius:var(--radius-pill); background:var(--amber-500);"></span><span class="mono" style="font-size:var(--text-sm);">example.com</span></div>
-                  <span class="mono" style="font-size:var(--text-xs); color:var(--status-warn-fg); background:var(--status-warn-bg); justify-self:start; padding:2px 7px; border-radius:5px;">p=quarantine</span>
-                  <div style="display:flex; align-items:center; gap:9px;"><div style="flex:1; height:6px; border-radius:var(--radius-pill); background:var(--surface-sunken); overflow:hidden;"><div style="width:87%; height:100%; background:var(--amber-500);"></div></div><span style="font-size:var(--text-xs); color:var(--text-faint); font-variant-numeric:tabular-nums; width:36px; text-align:right;">87%</span></div>
-                  <span style="justify-self:end; font-size:11px; font-weight:600; color:var(--status-warn-fg); background:var(--status-warn-bg); padding:3px 9px; border-radius:var(--radius-pill);">Ramping</span>
-                </div>
-                <div class="row-hover" style="display:grid; grid-template-columns:1.6fr 1fr 1.3fr 0.8fr; gap:12px; align-items:center; padding:12px 16px; border-bottom:1px solid var(--border-default);">
-                  <div style="display:flex; align-items:center; gap:9px;"><span style="width:8px; height:8px; border-radius:var(--radius-pill); background:var(--red-600);"></span><span class="mono" style="font-size:var(--text-sm);">example.net</span></div>
-                  <span class="mono" style="font-size:var(--text-xs); color:var(--gray-700); background:var(--surface-sunken); justify-self:start; padding:2px 7px; border-radius:5px;">p=none</span>
-                  <div style="display:flex; align-items:center; gap:9px;"><div style="flex:1; height:6px; border-radius:var(--radius-pill); background:var(--surface-sunken); overflow:hidden;"><div style="width:61%; height:100%; background:var(--red-600);"></div></div><span style="font-size:var(--text-xs); color:var(--text-faint); font-variant-numeric:tabular-nums; width:36px; text-align:right;">61%</span></div>
-                  <span style="justify-self:end; font-size:11px; font-weight:600; color:var(--status-danger-fg); background:var(--tint-red-bg); padding:3px 9px; border-radius:var(--radius-pill);">Investigate</span>
-                </div>
-                <div class="row-hover" style="display:grid; grid-template-columns:1.6fr 1fr 1.3fr 0.8fr; gap:12px; align-items:center; padding:12px 16px;">
-                  <div style="display:flex; align-items:center; gap:9px;"><span style="width:8px; height:8px; border-radius:var(--radius-pill); background:var(--teal-600);"></span><span class="mono" style="font-size:var(--text-sm);">example.org</span></div>
-                  <span class="mono" style="font-size:var(--text-xs); color:var(--brand); background:var(--teal-100); justify-self:start; padding:2px 7px; border-radius:5px;">p=reject</span>
-                  <div style="display:flex; align-items:center; gap:9px;"><div style="flex:1; height:6px; border-radius:var(--radius-pill); background:var(--surface-sunken); overflow:hidden;"><div style="width:100%; height:100%; background:var(--teal-600);"></div></div><span style="font-size:var(--text-xs); color:var(--text-faint); font-variant-numeric:tabular-nums; width:36px; text-align:right;">100%</span></div>
-                  <span style="justify-self:end; font-size:11px; font-weight:600; color:var(--brand); background:var(--teal-100); padding:3px 9px; border-radius:var(--radius-pill);">Enforced</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </BrowserFrame>
+        {/* Real screenshots of the app (v0.16.2), not drawings of it. The data is
+            synthetic: reports pushed into a throwaway instance for yourdomain.com
+            and the RFC 2606 example.* set, from RFC 5737 documentation IPs, so it
+            describes nobody's real mail. The mailbox is a real local IMAP server
+            that synced cleanly, which is why the dashboard reads 1/1 healthy.
+            Retake when a screen changes visibly: 1280x720 at 2x, saved as
+            1160px and 2320px wide WebP. */}
+        <ScreenshotCarousel
+          label="DMARC Analyzer screenshots"
+          width={1160}
+          height={652}
+          slides={[
+            {
+              label: 'Dashboard',
+              url: 'localhost:8080 / dashboard',
+              name: 'dashboard',
+              alt: 'The DMARC Analyzer dashboard: seven monitored domains at 93.5% DMARC compliance across 375.8k messages, 10.4k spoofed messages blocked from 30 sources, a 30-day pass and fail chart, and the five domains below target.',
+            },
+            {
+              label: 'Domains',
+              url: 'localhost:8080 / domains',
+              name: 'domains',
+              alt: 'The domains list: seven domains across four clients, an enforcement posture bar with six domains enforced and one monitoring, and a table of each domain with its client, published policy, DKIM and SPF compliance, volume and status.',
+            },
+            {
+              label: 'Domain detail',
+              url: 'localhost:8080 / domains / example.org',
+              name: 'domain',
+              alt: 'The detail page for example.org: 73.9% compliance with DKIM and SPF alignment broken out, 43.9k messages from 37 sending sources, a daily compliant-versus-failed chart, and a path-to-enforcement checklist.',
+            },
+          ]}
+        />
       </section>
 
       <!-- TRUST STRIP -->

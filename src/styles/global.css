@@ -342,10 +342,3 @@ code,kbd,pre{font-family:var(--font-mono)}
    key/value blocks destroys the scannability that is the point of the view. */
 .scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
-/* The console mock is a depiction of a desktop product, not a responsive layout.
-   Left flexible it squeezes into unreadable two-word columns; pinned to its
-   drawn width it keeps its proportions and scrolls inside the browser frame,
-   which is the same treatment the design system gives real data tables. */
-@media (max-width: 1023px) {
-  .mock-shell { min-width: 880px; }
-}
