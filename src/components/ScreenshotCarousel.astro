@@ -1,0 +1,156 @@
+---
+/**
+ * Real app screenshots in the browser frame, one at a time, with a labelled button
+ * per screen underneath.
+ *
+ * The track is a plain CSS scroll-snap strip, so swiping and keyboard scrolling work
+ * with no JS at all; the script only wires the buttons, keeps the active one and the
+ * frame's address bar in step with what is showing, and respects reduced motion
+ * (a `behavior: 'smooth'` passed to scrollTo ignores the CSS override). No autoplay:
+ * moving content the visitor didn't ask for is an accessibility cost with no upside
+ * here.
+ *
+ * Every slide must share one aspect ratio — the track's height is the first image's.
+ */
+import BrowserFrame from './BrowserFrame.astro';
+
+export interface Slide {
+  /** Button label, and the slide's accessible name. */
+  label: string;
+  /** Shown in the frame's address bar while this slide is visible. */
+  url: string;
+  /** Basename under /screenshots/: `<name>-1160.webp` and `<name>-2320.webp`. */
+  name: string;
+  alt: string;
+}
+interface Props {
+  slides: Slide[];
+  /** Intrinsic size of the 1160w file. */
+  width: number;
+  height: number;
+  label: string;
+}
+const { slides, width, height, label } = Astro.props;
+---
+
+<div class="shot-carousel" data-carousel role="region" aria-roledescription="carousel" aria-label={label}>
+  <BrowserFrame url={slides[0].url}>
+    <div class="shot-track" data-track tabindex="0" aria-label={`${label}: scroll for more screens`}>
+      {slides.map((s, i) => (
+        <figure
+          class="shot-slide"
+          id={`shot-${s.name}`}
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${i + 1} of ${slides.length}: ${s.label}`}
+          data-url={s.url}
+        >
+          <img
+            src={`/screenshots/${s.name}-1160.webp`}
+            srcset={`/screenshots/${s.name}-1160.webp 1160w, /screenshots/${s.name}-2320.webp 2320w`}
+            sizes="(max-width: 1160px) 100vw, 1094px"
+            width={width}
+            height={height}
+            alt={s.alt}
+            loading={i === 0 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : 'auto'}
+            decoding="async"
+          />
+        </figure>
+      ))}
+    </div>
+  </BrowserFrame>
+  <div class="shot-controls">
+    {slides.map((s, i) => (
+      <button
+        type="button"
+        class="shot-tab"
+        data-go={i}
+        aria-controls={`shot-${s.name}`}
+        aria-current={i === 0 ? 'true' : 'false'}
+      >
+        {s.label}
+      </button>
+    ))}
+  </div>
+</div>
+
+<style>
+  .shot-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .shot-track::-webkit-scrollbar { display: none; }
+  .shot-track:focus-visible { outline-offset: -2px; }
+  .shot-slide {
+    flex: 0 0 100%;
+    margin: 0;
+    scroll-snap-align: start;
+  }
+  .shot-slide img { display: block; width: 100%; height: auto; }
+  .shot-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .shot-tab {
+    height: 34px;
+    padding: 0 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background: var(--surface-card);
+    color: var(--gray-700);
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 120ms, color 120ms, border-color 120ms;
+  }
+  .shot-tab:hover { background: var(--gray-50); }
+  .shot-tab[aria-current='true'] {
+    background: var(--teal-100);
+    border-color: var(--teal-100);
+    color: var(--brand-hover);
+    font-weight: 600;
+  }
+</style>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
+    const track = root.querySelector<HTMLElement>('[data-track]')!;
+    const slides = [...track.querySelectorAll<HTMLElement>('.shot-slide')];
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-go]')];
+    // BrowserFrame's address bar: the first .mono inside the frame header.
+    const urlBar = root.querySelector<HTMLElement>('.mono');
+
+    const show = (i: number) => {
+      tabs.forEach((t, j) => t.setAttribute('aria-current', String(i === j)));
+      if (urlBar) urlBar.textContent = slides[i].dataset.url ?? '';
+    };
+
+    tabs.forEach((tab, i) =>
+      tab.addEventListener('click', () => {
+        track.scrollTo({ left: i * track.clientWidth, behavior: reduce.matches ? 'auto' : 'smooth' });
+        show(i);
+      }),
+    );
+
+    // Swipes and keyboard scrolling move the track without a click; follow them.
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) show(slides.indexOf(e.target as HTMLElement));
+        }
+      },
+      { root: track, threshold: 0.6 },
+    );
+    slides.forEach((s) => seen.observe(s));
+  }
+</script>
