@@ -49,10 +49,11 @@ first boot, but not the database itself.
 
 ### Managed PostgreSQL
 
-RDS, Cloud SQL, Neon and similar all work — the app is an ordinary Npgsql client
-and uses no exotic SQL. Releases are tested against **PostgreSQL 17**, which is
-what the bundled container runs; older majors are very likely fine but are not
-something we test, so treat 17 as the known-good version.
+RDS, Cloud SQL, Neon and similar all work — the app is an ordinary Npgsql client.
+It needs **PostgreSQL 15 or newer**: one of its unique indexes uses
+`NULLS NOT DISTINCT`, which PostgreSQL 14 rejects, so on 14 the migrations
+fail. Every release is tested against both 15, the minimum, and 18, which is
+what the bundled container runs.
 
 Two things to get right:
 
