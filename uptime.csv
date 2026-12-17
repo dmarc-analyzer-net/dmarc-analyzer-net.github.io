@@ -231,3 +231,5 @@ timestamp_utc,target,ok,http_code,remote_ip,time_namelookup,time_connect,time_ap
 2026-12-16T07:48:14Z,https://dmarc-analyzer.net/guides/spf-record-syntax/,1,200,185.199.109.153,0.000702,0.014825,0.034025,0.147500,0.161466,51877,1,
 2026-12-16T18:26:10Z,https://dmarc-analyzer.net/,1,200,185.199.111.153,0.027578,0.029624,0.037575,0.067335,0.068620,62824,1,
 2026-12-16T18:26:10Z,https://dmarc-analyzer.net/guides/spf-record-syntax/,1,200,185.199.111.153,0.000552,0.002280,0.009339,0.059743,0.060816,51877,1,
+2026-12-17T00:33:50Z,https://dmarc-analyzer.net/,1,200,185.199.108.153,0.080857,0.092884,0.109495,0.191337,0.204091,62824,1,
+2026-12-17T00:33:50Z,https://dmarc-analyzer.net/guides/spf-record-syntax/,1,200,185.199.108.153,0.000715,0.019834,0.039737,0.129082,0.144601,51877,1,
