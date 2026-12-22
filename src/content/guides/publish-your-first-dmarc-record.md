@@ -19,7 +19,9 @@ short version.
 DMARC is built on [SPF](/glossary/spf/) and [DKIM](/glossary/dkim/). Before
 publishing DMARC, confirm both are set up for your sending sources (your email
 provider, marketing platform, ticketing system, and so on). DMARC with neither
-in place will simply report failures for everything.
+in place will simply report failures for everything. For your mailboxes, follow
+the [Microsoft 365](/dmarc-for/microsoft-365/) or
+[Google Workspace](/dmarc-for/google-workspace/) setup.
 
 ## Step 2 — Choose a mailbox for reports
 

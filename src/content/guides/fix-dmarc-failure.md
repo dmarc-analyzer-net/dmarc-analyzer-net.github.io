@@ -117,7 +117,9 @@ selector or looking under the `From:` domain automatically.
 **Fix:** enable signing for your domain, publish the exact provider key or CNAME,
 and verify the lookup with the [DKIM record checker](/tools/dkim-checker/).
 A published key alone does not prove the provider signs outgoing mail. Send a
-test and confirm both signature verification and `d=` alignment.
+test and confirm both signature verification and `d=` alignment. In Microsoft
+365, for example, publishing the two CNAMEs and
+[turning signing on](/dmarc-for/microsoft-365/#turn-signing-on) are separate steps.
 
 If verification fails, check for a wrong selector, missing/revoked key, DNS error,
 or modification of signed headers or body content in transit. If verification

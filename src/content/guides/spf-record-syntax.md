@@ -338,6 +338,10 @@ v=spf1 include:_spf.google.com -all
 v=spf1 include:spf.protection.outlook.com -all
 ```
 
+GCC High, DoD and China tenants use a different include. SPF is also only the
+first step: [DMARC setup for Microsoft 365](/dmarc-for/microsoft-365/) covers the DKIM
+records and signing switch that go with it.
+
 **An envelope domain used by Google Workspace, SendGrid and a fixed IP:**
 ```
 v=spf1 include:_spf.google.com include:sendgrid.net ip4:198.51.100.10 -all

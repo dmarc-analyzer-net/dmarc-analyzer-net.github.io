@@ -34,7 +34,8 @@ location even when it differs from the visible `From:` domain.
 
 Separate selectors let your mailbox service and marketing service sign for the
 same domain with different private keys. They do not need to share one private
-key.
+key. One service can also use several: [Microsoft 365](/dmarc-for/microsoft-365/)
+publishes `selector1` and `selector2` so it can rotate between them.
 
 For routine rotation, publish a new key under a new selector before switching
 signing to it. Allow for DNS caching, then keep the old public key available
