@@ -141,7 +141,9 @@ Both are valid, and which you get is the provider's choice:
 The CNAME approach is why Microsoft 365 asks for two selectors rather than one:
 one is live and the other is staged for the next rotation. Both must stay
 published permanently — removing the "unused" one breaks the rotation it exists
-to enable.
+to enable. The CNAME targets differ per domain; [Microsoft 365 DKIM
+setup](/dmarc-for/microsoft-365/#2-dkim--publish-two-cnames-then-enable-signing)
+shows how to get yours.
 
 ## More than one selector
 

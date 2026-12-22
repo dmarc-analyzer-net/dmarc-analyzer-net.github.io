@@ -140,6 +140,8 @@ unsubscribe and complaint-rate requirements. Its
 apply to domains sending over 5,000 messages daily to its consumer service.
 SPF and DKIM must pass, with DMARC at least `p=none` and one mechanism aligned.
 Microsoft announced rejection of noncompliant traffic from May 5, 2025.
+If you also send *from* Microsoft 365, follow the
+[Microsoft 365 SPF, DKIM and DMARC setup](/dmarc-for/microsoft-365/).
 
 ## How a single message flows through all three
 
